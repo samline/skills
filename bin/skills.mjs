@@ -327,6 +327,25 @@ const check = (opts) => {
     if (state !== "ok") drift++;
     console.log(`${state.padEnd(28)} ${name}`);
   }
+  // Tool folders must only point into .agents; a real copy is a fork.
+  for (const tool of [".claude", ".codex"]) {
+    const folder = join(opts.dir, tool);
+    if (!existsSync(folder)) continue;
+    const walk = (dir) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const path = join(dir, entry.name);
+        if (entry.isSymbolicLink()) continue;
+        if (entry.isDirectory()) walk(path);
+        else if (!["settings.local.json", "launch.json"].includes(entry.name)) {
+          drift++;
+          console.log(
+            `${"real file in tool folder".padEnd(28)} ${relative(opts.dir, path)} (move it into .agents and link it)`,
+          );
+        }
+      }
+    };
+    walk(folder);
+  }
   process.exitCode = drift ? 1 : 0;
 };
 

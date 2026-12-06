@@ -72,6 +72,19 @@ them. On a conflict follow them, then ask the maintainer.
   consumers upgrade. Retire a package with `npm deprecate`, never
   `npm unpublish`: published projects still install it.
 
+## Agent files: one source
+
+- `.agents/` owns every agent file: instructions, memory, skills
+  (`.agents/skills/<name>`) and subagents per tool (`.agents/claude/`,
+  `.agents/codex/`). `CLAUDE.md` contains only `@AGENTS.md`.
+- Tool folders (`.claude/`, `.codex/` and any other) hold only relative,
+  tracked symlinks into `.agents/` plus local, ignored settings. A real file
+  there is a fork that one tool sees and the others miss: move it into
+  `.agents/` and replace it with a link, merging first if both copies differ.
+- Install, write and edit skills only in `.agents/skills/`, never in a tool
+  folder. See [agent-folders.md](references/agent-folders.md) for the layout
+  and the check commands.
+
 ## Explore before editing
 
 1. Read the project's `AGENTS.md`, README and the files of record it names.

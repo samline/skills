@@ -92,7 +92,8 @@ Do these from the first commit; a late setup never happens:
    real values never enter Git or any evidence file.
 2. `.agents/` as the owner of agent files: `AGENTS.md`, memory with the
    **current contracts** (rules and decisions, not history or run logs), and
-   skills. `CLAUDE.md` contains only `@AGENTS.md`; `.claude/` holds pointers.
+   skills. `CLAUDE.md` contains only `@AGENTS.md`; `.claude/`, `.codex/` and other
+   tool folders hold only symlinks into `.agents/` (see `samline-workflow`).
 3. Skills: `npx @samline/skills add --profile site`, plus the stack skills the
    starter ships. Run the project's own refresh commands for third-party skills.
 4. **One check command** (the project's check or verify script, lint, format,
