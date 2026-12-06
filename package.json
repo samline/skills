@@ -8,7 +8,13 @@
   "bin": {
     "samline-skills": "bin/samline-skills.mjs"
   },
-  "files": ["bin", "skills", "skills.json", "LICENSE.md"],
+  "files": [
+    "bin",
+    "skills",
+    "skills.json",
+    "skills-index.json",
+    "LICENSE.md"
+  ],
   "engines": {
     "node": ">=20.12"
   }

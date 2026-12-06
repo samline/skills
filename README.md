@@ -11,6 +11,7 @@ npx samline-skills list
 npx samline-skills add --profile astro-site --dry-run
 npx samline-skills add --profile astro-site
 npx samline-skills check
+npx samline-skills index --check   # maintainers, after editing a skill
 ```
 
 `add` copies each skill into `.agents/skills/<name>/`, records it in
@@ -47,6 +48,31 @@ Agents discover skills one level deep in `.agents/skills/` (and Claude Code in
 `.claude/skills/`). A nested folder would be invisible to them. The lock file
 marks which skills are samline's (`sourceType: "samline"`), so they stay
 distinguishable from upstream skills without a separate folder.
+
+## Integrity
+
+`skills-index.json` records the SHA-256 of every file and a bundle hash per
+skill. `add` refuses a skill whose files no longer match it. After editing a
+skill, maintainers run `samline-skills index`; `samline-skills index --check`
+fails when the index is stale. The bundle hash uses the same scheme as the
+autoskills registry (sorted `path:sha256` lines), so every `computedHash` in
+`skills-lock.json` has one format.
+
+## Next to autoskills
+
+Both tools share `.agents/skills/` and `skills-lock.json` without conflict:
+autoskills keeps entries it did not write, and this tool only touches entries
+with `"sourceType": "samline"`.
+
+- Run `npx autoskills -y -a universal`. With `-a universal` it installs only into
+  `.agents/skills/` and does not touch `.claude/` or `CLAUDE.md`.
+- autoskills adds its `bun` skill whenever it finds `bun.lock`, `bun.lockb` or
+  `bunfig.toml`. Delete it after every refresh: it teaches `bun install`.
+- autoskills replaces an edited skill silently when its hash differs; this tool
+  refuses unless `--force` is given.
+- When `.claude/skills` is a real folder (autoskills links skills one by one
+  for Claude Code), `add` links each samline skill inside it instead of linking
+  the whole folder.
 
 ## Upstream skills
 
