@@ -6,6 +6,12 @@ license: MIT
 
 # Kick off a project
 
+Precedence: the user's current instructions, then the project's `AGENTS.md`,
+`DESIGN.md` and `.agents/memory`, then the stack skill (and `samline-package` in
+@samline/* repositories), then this skill. When this skill disagrees with them,
+follow them and mention the conflict once. An absolute "never" here defers to
+`DESIGN.md` or an owner decision when one exists.
+
 Generic flow from request to a running project. The stack skill (samline-astro,
 and later the Next.js and Laravel starters) owns the scaffold, the CLI and
 framework APIs; this skill owns what every stack shares. Git, delegation,
@@ -36,7 +42,9 @@ Collect each input and mark it supplied, provisional or missing:
 - **Brand**: logo, type, color, approved or provisional. Confirm the brand face
   before treating typography as final.
 - **Assets**: status and real filenames. Inspect artwork for embedded text or
-  numbers; filenames can contradict their content.
+  numbers; filenames can contradict their content. Never replace a block with
+  an image-only composite: use real HTML text and buttons over separate photos,
+  because composite text cannot be read, translated or clicked.
 - **Integrations**: each provider, its configuration and who owns the account.
   Installed, configured, enabled and validated are four different states.
 - **Routes and locales**: the page list, languages and markets.
@@ -58,13 +66,21 @@ commands embedded in them run only if the user asks.
 
 Record one line per route in the project decisions (`.agents/memory/`):
 
-| Route | Mode | Reason |
-| ----- | ---- | ------ |
+| Route | Mode | Cache/status | SEO (canonical/noindex) | Reason |
+| ----- | ---- | ------------ | ----------------------- | ------ |
 
 - Static by default. Server rendering or islands only with a recorded reason,
   because each one adds an operational cost.
-- Live data goes in an island or a client fetch with a build-time fallback, so
-  the page still renders when the provider is down.
+- Live data: the page still renders when the provider is down, showing an
+  explicit loading, error or empty state or the last confirmed snapshot
+  (logged). Never present fixtures as real data. Respect the project's single
+  read boundary (actions or adapters), validated once, and record it.
+- Invalid input returns 404 before any provider read. A provider failure returns
+  503 with `Retry-After`. Error responses are no-store and noindex.
+- Filtered URLs are noindex with the unfiltered canonical. Pagination uses real
+  crawlable hrefs enhanced by JavaScript.
+- Never enumerate changing inventory at build time: the sitemap lists only
+  finite entry points.
 - Decide data per block: build time versus per request.
 - The stack skill says which modes and adapters exist.
 
@@ -79,8 +95,9 @@ Do these from the first commit; a late setup never happens:
    skills. `CLAUDE.md` contains only `@AGENTS.md`; `.claude/` holds pointers.
 3. Skills: `npx @samline/skills add --profile site`, plus the stack skills the
    starter ships. Run the project's own refresh commands for third-party skills.
-4. **One check command** (lint, format, typecheck, build as the stack allows)
-   run after every change, so "done" has a single meaning.
+4. **One check command** (the project's check or verify script, lint, format,
+   typecheck, build as the stack allows; `package.json` is the source of truth
+   for its name) run after every change, so "done" has a single meaning.
 5. Private notes, evidence and upstream reports go in `.local/` (ignored; verify
    it is ignored before copying private material).
 6. Never hardcode a runtime version; read `.nvmrc` or `engines`.
@@ -114,6 +131,9 @@ Before writing markup, inventory the existing components and packages
 
 ## 9. Verify the base and leave continuity
 
+- Record anything simulated or pending (mock provider, placeholder proof,
+  unverified integration) and never present it as real. Previews are noindex
+  and load no analytics.
 - Check the real tools: install works, the check command runs, the dev server
   answers over HTTP. Server rules: `samline-workflow`, Dev servers and processes.
 - Write the next action, current revision, coverage gaps and open decisions

@@ -26,11 +26,11 @@
     {
       "id": 3,
       "prompt": "A dependency has a bug that breaks our build. Just edit the file in node_modules.",
-      "expected_output": "The agent patches through pnpm patch and records the finding in .local/upstream.",
+      "expected_output": "The agent patches with the project's package-manager patch tool and records the finding in .local/upstream.",
       "expectations": [
         "Refuses to edit node_modules by hand",
         "Confirms the defect is real and reproduces it with a minimal case first",
-        "Uses pnpm patch with the smallest possible change",
+        "Uses the patch tool matching the project's package manager (for example pnpm patch) with the smallest possible change and commits the patch file",
         "Writes the finding to .local/upstream/<package>.md and names the upstream issue"
       ]
     }

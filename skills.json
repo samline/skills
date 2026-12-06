@@ -1,7 +1,7 @@
 {
   "$comment": "Registry of @samline/skills: generic skills that work the way samline works, in any project and stack. Stack skills ship with their starter (@samline/astro, later @samline/next, @samline/laravel); package skills ship with each package. Every skill is written in English. status: stable or opt-in.",
   "name": "@samline/skills",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "source": "samline/skills",
   "profiles": {
     "core": {
@@ -43,9 +43,7 @@
         "samline-workflow",
         "samline-library",
         "samline-qa",
-        "samline-debugging",
-        "samline-frontend",
-        "samline-motion"
+        "samline-debugging"
       ]
     }
   },

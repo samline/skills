@@ -42,11 +42,15 @@ state: the "Dev servers and processes" section of `samline-workflow`.
 
 ## View Transitions
 
-Use the stack's view-transitions skill when it has one (`@samline/astro` ships it). In short: names must be unique per state and
-set only while navigating; a named element becomes a containing block for fixed
-descendants; widgets observing `<body>` lose their observer on swap.
+Use the stack's view-transitions skill when installed; it owns the traps.
 
 ## Verifying in the browser
 
 The desktop app's browser pane throttles frames. Verify animation timing in a
 headless browser by scrubbing `getAnimations()` to fixed times.
+
+## Embeds and third-party SDKs
+
+Owned by `samline-frontend` ("Security at the boundary") when installed:
+ready callbacks before the SDK, the vendor's exact field names, no gating on a
+read-back, and re-initializing body observers after client navigation.

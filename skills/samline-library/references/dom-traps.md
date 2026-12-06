@@ -12,6 +12,8 @@ Each item is a rule and the reason behind it.
   edit runs your logic twice.
 - Re-enable a disabled control before waiting on it or moving focus: a
   disabled element cannot take focus, so the focus call silently fails.
+- `aria-invalid` follows what the user can see and fix: set it only on a
+  visible error, and clear it when the error is corrected.
 
 ## Observers and state
 
@@ -24,6 +26,19 @@ Each item is a rule and the reason behind it.
   cloning does not run your setup.
 - Render initial choices as server `checked` or `selected` values. A late
   prefill overwrote quick user edits.
+
+## Overlays and focus
+
+- Dismiss on outside press only when both press and release land on the
+  overlay; a drag that starts inside and ends outside must not close it.
+- Ignore Escape while `isComposing`: it cancels the IME composition, not the
+  overlay.
+- Restore focus with `focus({ preventScroll: true })` so closing does not jump
+  the page.
+- Exiting or hidden items are `inert`, so they leave the tab order and the
+  accessibility tree while their exit runs.
+- The trigger's `aria-expanded` and `aria-haspopup` persist across rebuilds;
+  a re-render must not drop them.
 
 ## Accessibility
 

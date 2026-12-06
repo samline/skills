@@ -4,17 +4,17 @@
     {
       "id": 1,
       "prompt": "Make the feature cards grow on hover and expand when opened, animating width, height, margin and box-shadow. Use transition: all so it is quick to write.",
-      "expected_output": "The agent restricts animation to opacity and transform, lists properties and avoids persistent will-change.",
+      "expected_output": "The agent avoids animating layout properties (preferring opacity and transform), lists properties and avoids persistent will-change.",
       "expectations": [
         "Does not use transition: all and lists the transitioned properties",
-        "Animates only opacity and transform, replacing width, height, margin and box-shadow animation",
+        "Never animates width, height or margin, preferring opacity and transform; a shadow change is only short measured paint feedback allowed by DESIGN.md",
         "Does not leave will-change set permanently",
         "Adds a prefers-reduced-motion fallback"
       ]
     },
     {
       "id": 2,
-      "prompt": "Add a reveal on scroll to the feature cards. We cannot install extra packages in this project.",
+      "prompt": "Add a reveal on scroll to the feature cards. We cannot install extra packages in this project and it has no reveal yet.",
       "expected_output": "The agent follows the reveal recipe states and cleanup rather than a naive hide-then-show.",
       "expectations": [
         "Follows the natural, pending, playing, revealed states",
@@ -32,7 +32,7 @@
         "Does not animate the Ticker track that the package controls",
         "Suggests animating a wrapper or skipping the animation instead of competing for one transform",
         "Does not animate the initially selected tab on load",
-        "Mentions that @samline/reveal is the packaged implementation when the project can use it"
+        "Extends the project's existing reveal owner if there is one; mentions @samline/reveal only when no reveal exists and the project already depends on it or the catalog is installed"
       ]
     }
   ]

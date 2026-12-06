@@ -1,8 +1,10 @@
 # Scroll reveal recipe (vanilla JS and CSS)
 
-Use this when `@samline/reveal` cannot be installed. It is a recipe to adapt
-inside the section that owns the targets, not a global animation system. Reuse
-the project's lifecycle owner if it has one. No library is needed.
+Use this only when the project has no reveal owner and `@samline/reveal` is not
+installed or recommended. If a reveal owner exists, extend it instead. It is a
+recipe to adapt inside the section that owns the targets, not a global
+animation system. Reuse the project's lifecycle owner if it has one. No library
+is needed.
 
 ## States
 
@@ -47,10 +49,19 @@ delay and no stagger.
 8. **bfcache.** A persisted `pagehide` keeps controllers alive; `pageshow`
    reuses them without replay. Only a real back/forward navigation proves it;
    synthetic events only exercise listener branches.
-9. **Dynamic content** (deferred or client-rendered) needs an explicit owner
-   that calls setup after inserting the real wrapper and cleanup before
-   removing it. A placeholder is never a target. Do not add a global
-   mutation observer.
+9. **Animation promises.** Cancelling rejects `animation.finished`; handle or
+   avoid awaiting it so cancel never throws an unhandled rejection.
+10. **No layered fill.** `fill: forwards` keeps the effect layered over later
+    styles; finish by restoring natural styles instead.
+11. **Silent for assistive technology.** Decorative opacity must not create
+    `aria-live` announcements; keep targets out of live regions.
+12. **Group markers.** A group marker (a wrapper that only tags its children)
+    never wraps children at runtime; mark each target instead.
+13. **Explicit easing.** Ease-out by default; the project can set its own curve.
+14. **Dynamic content** (deferred or client-rendered) needs an explicit owner
+    that calls setup after inserting the real wrapper and cleanup before
+    removing it. A placeholder is never a target. Do not add a global
+    mutation observer.
 
 ## Controller sketch
 
@@ -74,6 +85,16 @@ export const setupReveal = (element) => {
     animation?.cancel();
     animation = undefined;
   };
+  const exposeHash = () => {
+    let id;
+    try {
+      id = decodeURIComponent(location.hash.slice(1));
+    } catch {
+      return; // A malformed hash cannot point inside the target.
+    }
+    const target = document.getElementById(id);
+    if (target && element.contains(target)) finish();
+  };
   const cleanup = () => {
     if (disposed) return;
     disposed = true;
@@ -83,10 +104,10 @@ export const setupReveal = (element) => {
   };
   mounted.set(element, cleanup);
   element.addEventListener("focusin", finish, { signal: events.signal });
+  window.addEventListener("hashchange", exposeHash, { signal: events.signal });
   motion.addEventListener("change", () => motion.matches && finish(), {
     signal: events.signal,
   });
-  // Add a hashchange listener that finishes when the hash points inside.
 
   if (
     element.dataset.revealDone ||
@@ -98,6 +119,9 @@ export const setupReveal = (element) => {
     finish();
     return cleanup;
   }
+  // Initial hash check: a deep link into the target must never hide it.
+  exposeHash();
+  if (element.dataset.revealDone) return cleanup;
 
   observer = new IntersectionObserver(
     (entries) => {

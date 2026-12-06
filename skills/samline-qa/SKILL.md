@@ -7,7 +7,14 @@ license: MIT
 # QA: proof before "done"
 
 Extends the evidence bar in `samline-workflow` (see its `evidence-and-qa.md`); it
-never replaces it. The project's `AGENTS.md` and the user's instructions win.
+never replaces it.
+
+Precedence: the user's current instructions, then the project's `AGENTS.md`,
+`DESIGN.md` and `.agents/memory`, then the stack skill (and `samline-package` in
+@samline/* repositories), then this skill. When this skill disagrees with them,
+follow them and mention the conflict once. In a @samline/* repository,
+`samline-package` and the repository's `AGENTS.md` are authoritative and this
+skill never relaxes them.
 
 ## Rules
 
@@ -28,18 +35,33 @@ never replaces it. The project's `AGENTS.md` and the user's instructions win.
 
 Check each row on the rendered page, not in the code:
 
-| Axis       | What to cover                                                                                                          |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Width      | 320px, every breakpoint the project configures (both sides of each boundary), a wide desktop. Never invent breakpoints |
-| Text size  | 200% browser text: nothing clips, overlaps or hides behind a fixed element                                             |
-| Theme      | Light and dark, including focus rings, borders and disabled states                                                     |
-| State      | Hover, focus, pressed, current, disabled, empty, loading, error, success                                               |
-| Copy       | The longest real label and a long translation, not placeholder text                                                    |
-| Text width | Usable line length. No horizontal overflow is not enough: a column squeezed to a few characters still fails            |
-| No JS      | Content and navigation still work when scripts do not run                                                              |
+| Axis       | What to cover                                                                                                                                                                                                                                                     |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Width      | 320, 390, 768 and 1440px, every breakpoint the project configures (both sides), the user's real width. Never invent breakpoints                                                                                                                                   |
+| Text size  | 200% browser text: nothing clips, overlaps or hides behind a fixed element                                                                                                                                                                                        |
+| Theme      | Light and dark, including focus rings, borders and disabled states                                                                                                                                                                                                |
+| State      | Hover, focus, pressed, current, disabled, empty, loading, error, success. Open every transient UI (toast, drawer, popover, dialog) in each variant and both themes: check contrast and usable width inside it, and scroll position and focus return after closing |
+| Copy       | The longest real label and a long translation, not placeholder text                                                                                                                                                                                               |
+| Text width | Usable line length. No horizontal overflow is not enough: a column squeezed to a few characters still fails                                                                                                                                                       |
+| No JS      | Content and navigation still work when scripts do not run                                                                                                                                                                                                         |
 
 Reason for the width rule: bugs live at boundaries, and the project's own
 breakpoints are the only ones its CSS reacts to.
+
+## Captures, journeys and verdicts
+
+- Journeys: visit states in sequence, not only one by one: switch mode and come
+  back, repeat an action, close and reopen, correct an input. Then confirm
+  controls, results and links still agree.
+- Label every capture (viewport, scroll position, mode, state), open the file
+  before sending it, and clear focus (the skip link) before a composition
+  capture. A capture artifact is not automatically a design defect.
+- A verdict states its scope: fidelity to a reference, working behavior and
+  editorial quality are separate judgments. Without a quality reference, say the
+  verdict covers fidelity and behavior only.
+- An automated accessibility pass is scoped evidence, not WCAG certification.
+- Triage findings in order: broken tasks and inaccessible paths, missing
+  states, hierarchy and responsive drift, visual details, cleanup.
 
 ## Behavior checks
 
@@ -70,7 +92,8 @@ breakpoints are the only ones its CSS reacts to.
 - A failed or crashed run is "unverified", not a pass.
 - Keep performance work inside the agreed boundary: do not trade visual or
   content decisions for a score.
-- Stop measurement servers you started (see `samline-workflow`, Dev servers and
+- Stop only the measurement servers you started; the project's managed dev
+  server stays under its manager (see `samline-workflow`, Dev servers and
   processes).
 
 ## Test policy by project type
@@ -79,11 +102,15 @@ breakpoints are the only ones its CSS reacts to.
   from the matrix above, and Playwright e2e only for critical flows (forms,
   checkout, login). No coverage target; add unit tests where logic warrants them.
 - Library: unit tests with coverage thresholds of 90 branches, 95 functions, 95
-  lines and 95 statements; browser tests against the built artifacts in
-  Chromium, Firefox and WebKit; the copyable README examples run as tests. See
-  `samline-library` when installed.
+  lines and 95 statements (browser entry and CSS excluded from coverage; the
+  project's check script must pass); browser tests against the built artifacts
+  in Chromium, Firefox and WebKit; every copyable README example runs as a test.
+  See `samline-library` when installed.
 - Pin one Playwright version per repository and install its browsers with the
-  repository's own Playwright, so every run uses the same builds.
+  repository's own Playwright (`pnpm exec playwright install <browsers>`), so
+  every run uses the same builds. In @samline/* repos the version is the
+  template's exact pin, changed only in the template and then synced; never
+  change it locally.
 - Test naming: see `samline-workflow` `references/evidence-and-qa.md`.
 
 ## Report

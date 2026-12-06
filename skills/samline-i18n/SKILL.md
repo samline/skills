@@ -1,15 +1,21 @@
 ---
 name: samline-i18n
-description: Rules for localized copy in any stack: every visible string in typed dictionaries split by domain (or lang files), keys reused by meaning, statically inspectable dictionaries, locale URLs from the framework's helpers, a pseudo-locale to expose hardcoded text, and locale code pitfalls. Use when adding or changing visible text, metadata, alt or aria labels, error and loading messages, routes per language or a CMS locale. The project's AGENTS.md and stack skill win over it.
+description: "Rules for localized copy in any stack: every visible string in typed dictionaries split by domain (or lang files), keys reused by meaning, statically inspectable dictionaries, locale URLs from the framework's helpers, a pseudo-locale to expose hardcoded text, and locale code pitfalls. Use when adding or changing visible text, metadata, alt or aria labels, error and loading messages, routes per language or a CMS locale. The project's AGENTS.md and stack skill win over it."
 license: MIT
 ---
 
 # Localized copy
 
+Precedence: the user's current instructions, then the project's `AGENTS.md`,
+`DESIGN.md` and `.agents/memory`, then the stack skill (and `samline-package`
+in @samline/* repositories), then this skill. When this skill disagrees with
+them, follow them and mention the conflict once. An absolute "never" below
+defers to `DESIGN.md` or a recorded owner decision.
+
 The stack skill (samline-astro, …) defines the dictionary location, loader and
 locale helpers; this skill defines the rules that hold in every stack. Copy
 supplied by the client is used verbatim (`samline-kickoff`); markup and form
-rules live in `samline-frontend` and `samline-components`.
+rules live in `samline-frontend` and `samline-components` (each when installed).
 
 ## Where strings live
 
@@ -21,8 +27,9 @@ rules live in `samline-frontend` and `samline-components`.
   by domain: one owner per domain (common, forms, navigation, each page or
   feature). A missing key in one locale is then a type or check failure, not a
   runtime surprise.
-- Shared copy (fields, errors, actions, navigation) belongs to semantic
-  domain owners. Page-specific editorial text stays with its page.
+- Shared copy belongs to semantic domain owners: forms, errors, buttons,
+  navigation and legal are concrete domains. Page domains keep editorial copy
+  only and never hold local copies of generic labels, because two copies drift.
 - Keep dictionaries statically inspectable: literals and typed keys, no
   runtime imports or computed keys inside the literal, because translation
   tooling reads the file without running it. When a record needs a label, store
@@ -31,6 +38,16 @@ rules live in `samline-frontend` and `samline-components`.
   places that share a word in one language may need different words in another.
 - Keep stable IDs and destination paths separate from translated labels. A
   label may change per locale; the ID that code compares never does.
+
+## Adding a locale
+
+- Create the new locale's dictionaries with matching empty keys. Never
+  translate or generate content on your own: the owner supplies it.
+- Keep the unfinished locale out of routes, sitemap, alternates and the
+  language selector until it is enabled, so visitors and crawlers never land on
+  empty pages.
+- Never infer the default locale from a preset or a template; read it from the
+  project's recorded configuration.
 
 ## Config versus copy
 
@@ -57,7 +74,7 @@ rules live in `samline-frontend` and `samline-components`.
 
 API or CMS content is validated at its boundary and rendered as content. It is
 separate from reusable site UI strings, and external HTML goes through the
-project's sanitizer (`samline-frontend`).
+project's sanitizer (`samline-frontend`, when installed).
 
 ## Verify
 

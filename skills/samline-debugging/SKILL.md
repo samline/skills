@@ -1,13 +1,18 @@
 ---
 name: samline-debugging
-description: Investigate before concluding. Read the whole method before claiming a gap, trace callers and dynamic imports before calling code dead, measure layout in document coordinates, separate desired from applied state, remove conflicting constraints instead of adding offsets, patch dependencies only through pnpm patch with an upstream note, and check the target before destructive commands. Use when diagnosing a bug, auditing code, declaring code unused, fixing layout or scroll offsets, patching a dependency, or running reset/delete/migrate commands. Project AGENTS.md wins.
+description: Investigate before concluding. Read the whole method before claiming a gap, trace callers and dynamic imports before calling code dead, measure layout in document coordinates, separate desired from applied state, remove conflicting constraints instead of adding offsets, patch dependencies only with the package manager's patch tool and an upstream note, and check the target before destructive commands. Use when diagnosing a bug, auditing code, declaring code unused, fixing layout or scroll offsets, patching a dependency, or running reset/delete/migrate commands. Project AGENTS.md wins.
 license: MIT
 ---
 
 # Debugging: investigate before concluding
 
-Complements the triage list in `samline-workflow` (`evidence-and-qa.md`). The
-project's `AGENTS.md` and the user's instructions win.
+Complements the triage list in `samline-workflow` (`evidence-and-qa.md`).
+
+Precedence: the user's current instructions, then the project's `AGENTS.md`,
+`DESIGN.md` and `.agents/memory`, then the stack skill (and `samline-package` in
+@samline/* repositories), then this skill. When this skill disagrees with them,
+follow them and mention the conflict once. In a @samline/* repository,
+`samline-package` and the repository's `AGENTS.md` are authoritative.
 
 ## Rules
 
@@ -53,14 +58,19 @@ project's `AGENTS.md` and the user's instructions win.
 
 Patch only for a confirmed defect in the installed version, never for taste.
 
-1. Reproduce the defect with the smallest case and confirm it exists upstream.
-2. Use `pnpm patch <package>` and keep the change as small as possible. Never
-   edit `node_modules` by hand: the next install erases it.
-3. Record the finding in `.local/upstream/<package>.md` (private, ignored by
-   Git): the symptom, the cause, the patch, and the upstream issue or the text of
-   the report you will file.
-4. Name the upstream issue in the patch commit and remove the patch when a fixed
-   version is released.
+1. Check current releases and existing issues first: a newer version may already
+   fix it. Reproduce the defect with the smallest case and confirm it upstream.
+2. Use the patch tool that matches the project's package manager (`pnpm patch`,
+   `bun patch`, or `patch-package` under npm) and keep the change as small as
+   possible. Never edit `node_modules` by hand: the next install erases it.
+3. Commit the patch file. Record the upstream issue and the patched version in
+   the project's `todos.md`, so the patch is removed when a fix is released.
+4. Keep the private finding in `.local/upstream/<package>.md` (ignored by Git):
+   symptom, cause, patch and the text of the report you will file. Post it only
+   when the user asks.
+5. An npm `overrides` entry for a direct dependency is rejected unless the
+   specifier matches the declared one exactly: change the dependency itself
+   instead.
 
 ## Destructive commands
 

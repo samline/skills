@@ -9,9 +9,16 @@ Write for a reader who has not seen the conversation. Keep each entry short.
 ```
 
 Group lessons by topic (components, dev server, configuration, images, widgets,
-motion). A lesson that holds in two or more projects moves to this collection.
+motion). `Rule + reason` is the only format inside `.agents`: no dates, no
+narrative. In a @samline/* repository the lesson goes in that repository's
+`AGENTS.md` above the synced family block, never inside it; a lesson for two or
+more packages is proposed to the maintainer for the family `AGENTS.md`. Outside
+the family, a lesson that holds in two or more projects moves to this collection.
 
 ## Failure record (settled problems)
+
+Failure records are working notes: keep them in `.local/` or the pull request,
+never in `.agents` or a public file, because they carry narrative and dates.
 
 ```md
 ### <Short title>
@@ -34,13 +41,15 @@ Never re-apply a reverted change without reading why it was reverted.
 5. Owner decision.
 6. Local proof.
 7. Verification on the deployed target.
-8. Lesson or memory entry with the result.
+8. Update the contract in place (rewrite the rule, delete the one it replaces).
+   The result of the work goes in the pull request, not in memory.
 
 ## Upstream findings
 
 For a defect in a dependency, write `.local/upstream/<package>.md`: installed
 version, sanitized reproduction, expected and actual behavior, defect or
-preference, issue link and state. Post it only when the user asks.
+preference, issue link and state. Check current releases and existing issues
+first. Post it only when the user asks.
 
 ## What never goes in memory
 

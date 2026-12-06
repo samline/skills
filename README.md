@@ -61,7 +61,7 @@ node /path/to/skills/bin/skills.mjs add --profile site --dir .
 | `core`      | workflow, qa, debugging                                                       |
 | `site`      | workflow, catalog, kickoff, frontend, components, motion, i18n, qa, debugging |
 | `client-qa` | `site` + tasks                                                                |
-| `library`   | workflow, library, qa, debugging, frontend, motion                            |
+| `library`   | workflow, library, qa, debugging                                              |
 
 Names in the table omit the `samline-` prefix. `samline-voice` and `silence` are
 opt-in: `npx @samline/skills add samline-voice`.

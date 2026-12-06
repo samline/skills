@@ -1,20 +1,27 @@
 ---
 name: samline-components
-description: How to structure pages, layouts, sections and reusable components in any stack: the ownership chain, component folders with co-located assets and explicit registration, interaction states in variants, severity decoupled from visual type, and inventory before markup. Use when creating or refactoring a page, layout, section, component or its props, or before writing markup that a package or existing component might cover. The project's AGENTS.md and stack skill win over it.
+description: "How to structure pages, layouts, sections and reusable components in any stack: the ownership chain, component folders with co-located assets and explicit registration, interaction states in variants, severity decoupled from visual type, and inventory before markup. Use when creating or refactoring a page, layout, section, component or its props, or before writing markup that a package or existing component might cover. The project's AGENTS.md and stack skill win over it."
 license: MIT
 ---
 
 # Build components with clear owners
 
+Precedence: the user's current instructions, then the project's `AGENTS.md`,
+`DESIGN.md` and `.agents/memory`, then the stack skill (and `samline-package`
+in @samline/* repositories), then this skill. When this skill disagrees with
+them, follow them and mention the conflict once. An absolute "never" below
+defers to `DESIGN.md` or a recorded owner decision.
+
 The stack skill (samline-astro, …) defines file extensions, folder roots and
 framework APIs; this skill defines who owns what. Examples are kept tiny and
 interchangeable. HTML, CSS and platform rules live in `samline-frontend`; motion
-in `samline-motion`; copy in `samline-i18n`.
+in `samline-motion`; copy in `samline-i18n` (each when installed).
 
 ## Inventory before markup
 
 Before writing markup or behavior, list what already exists: the project's
-components, its helpers, and the packages in `samline-catalog`. Reuse before
+components, its helpers, and the packages in `samline-catalog` (when installed;
+an owner the project already has wins over it). Reuse before
 creating a wrapper, a barrel or a second API for the same job. Record which
 package or component was chosen for each design pattern and what it replaced.
 Never wrap a package in a component that re-implements its state.
@@ -68,6 +75,8 @@ sections/Hero       -> private: HeroMedia; public: Button, Container
 - Register assets explicitly (an import or registry entry in the component
   that needs them), not by each component pulling its own build tags. Explicit
   registration makes the asset graph readable and the load order reviewable.
+  Unless the stack's convention is a script co-located in the component (for
+  example an Astro `<script>`); the stack skill decides.
 - Arrow functions and closures, no classes or `this`, in scripts. A browser
   controller handles multiple instances, owns its listeners and cleanup, and
   does not mount twice across navigation.
@@ -87,7 +96,16 @@ sections/Hero       -> private: HeroMedia; public: Button, Container
   with dictionary copy. An indicator inside a result (check, badge, color) must
   come from the real outcome, never decorate.
 - Mark the active navigation item from the real route, and show current state
-  with `aria-current`, not only color.
+  with `aria-current`, not only color: `aria-current="page"` for the exact
+  match and `aria-current="location"` for ancestors. The home root matches
+  exactly. Match on whole path segments, ignore the query and trailing slash,
+  and let the most specific entry win, so `/shop` never marks `/shopping`.
+- Copy-to-clipboard controls replace the label ("Copy" to "Copied", about two
+  seconds) at a fixed width, so the layout does not shift. This is a default;
+  the project's component wins.
+- Hover-only effects sit under `@media (hover: hover) and (pointer: fine)`;
+  interactive targets are at least 2.75rem; inputs at least 1rem; no
+  title-only affordances (`samline-frontend`).
 
 ## Severity versus type
 
@@ -107,7 +125,9 @@ is `warning`. Changing the icon does not change the button's severity.
 - No wrapper `tabindex` on a card. When one main link represents the whole
   item, reflect its `:focus-visible` on the card with `:has()`; keep the link
   as the tab stop, secondary controls keep their own focus.
-- A modal's initial focus must not open an on-screen keyboard unless typing is
-  the task; keep focus contained and return it on close.
+- A drawer or dialog focuses its container by default and never autofocuses an
+  editable field, because that opens the on-screen keyboard; unless typing is
+  the whole task, or `DESIGN.md` decides otherwise. Keep focus contained and
+  return it on close.
 - Blade only: `<x-*>` inside a JS comment breaks compilation; `@json` inside a
   component attribute is not compiled — pass the value with `@js` or a prop.
