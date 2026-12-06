@@ -1,0 +1,38 @@
+{
+  "skill_name": "samline-components",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add a pricing section to the home page and a reusable PriceCard. The pricing section needs its own header with the logo.",
+      "expected_output": "The agent respects the ownership chain: the layout owns chrome, the section owns semantics, the card is a component that does not import sections.",
+      "expectations": [
+        "Does not add a header to the pricing section and uses the layout's shared header",
+        "Puts the section's private children in the section folder",
+        "Creates PriceCard as a component with its own folder, README and co-located styles",
+        "The component does not import a section or a layout"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I need a toast, a drawer for the mobile menu and a count-up number in the new dashboard. Write the components.",
+      "expected_output": "The agent inventories existing components and packages before writing markup, and records the choices.",
+      "expectations": [
+        "Checks the existing components and the samline-catalog packages before writing new behavior",
+        "Uses the packages for toast, drawer and counter instead of custom controllers",
+        "Does not wrap a package in a component that re-implements its state",
+        "Records which package was chosen for each pattern"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Create a ConfirmDialog with a trash icon and a Delete button. Also add a card whose main link covers the whole item; it needs a focus ring.",
+      "expected_output": "The agent decouples icon type from severity, builds markup without string concatenation and reflects focus with :has instead of tabindex.",
+      "expectations": [
+        "Treats the destructive action as severity error and keeps the icon type as an independent axis",
+        "Does not build markup by concatenating strings",
+        "Reflects the card link's focus-visible with :has() and adds no wrapper tabindex",
+        "Defines hover, focus-visible, disabled and pressed states in the component's variants, not the section"
+      ]
+    }
+  ]
+}

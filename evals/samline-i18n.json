@@ -1,0 +1,38 @@
+{
+  "skill_name": "samline-i18n",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add a contact section with a title, a form with labels, placeholders and an error message, and a meta description. The site is in English and Spanish.",
+      "expected_output": "The agent puts every visible string and metadata in typed dictionaries split by domain.",
+      "expectations": [
+        "Puts the title, labels, placeholders, error text and meta description in dictionaries, not inline",
+        "Uses typed dictionaries split by domain with a shared forms or common domain",
+        "Adds alt and aria-label text to dictionaries as well",
+        "Keeps the phone number and URLs in one config module and derives tel and mailto links from it"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Build the language switcher and the Spanish routes for the pricing and about pages. Just replace /en/ with /es/ in the current URL.",
+      "expected_output": "The agent refuses the string replacement and uses the framework's locale helpers with explicit destinations.",
+      "expectations": [
+        "Does not generate locale URLs by replacing a prefix on the path",
+        "Uses the framework's native locale helpers instead of a custom router",
+        "Provides an explicit equivalent destination per page and omits a locale with no page",
+        "Keeps stable IDs and paths separate from translated labels"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The CMS returns locales and our site shows 'es-mx' sometimes. Also I want to check we did not leave English text in the components.",
+      "expected_output": "The agent treats locale codes as case-sensitive and uses a pseudo-locale to find hardcoded copy.",
+      "expectations": [
+        "Treats locale codes as case-sensitive identifiers and normalizes in one place",
+        "Checks the locale code in the CMS admin and not only in the API response",
+        "Proposes a development pseudo-locale that lengthens every string",
+        "Looks for text that does not change under the pseudo-locale as hardcoded copy"
+      ]
+    }
+  ]
+}

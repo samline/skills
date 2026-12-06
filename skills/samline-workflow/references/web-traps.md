@@ -3,33 +3,22 @@
 Each item is a rule and the reason behind it. Project-specific traps stay in the
 project's own lessons file.
 
-## Astro components
+Component traps (prop order, spacing, class names): `samline-components`.
+Framework-specific traps (Astro components, dev server environment, image
+service): the stack skill (`samline-astro`). Dev server restarts and stale
+state: the "Dev servers and processes" section of `samline-workflow`.
 
-- Resolve a prop such as `type` before spreading attributes: a static attribute
-  next to a spread overrode the caller's `type="submit"`.
-- Put explicit spaces at styled text boundaries: Astro joins words across
-  element boundaries.
+## Scroll and dictionaries
+
 - Keep translation dictionaries statically inspectable: store typed keys that
   consumers resolve, not imported runtime values.
 - `behavior: 'instant'` is needed to override global smooth scrolling during
   scroll restoration.
 
-## Dev server
+## Images
 
-- A long-running dev server keeps stale state: old Action schemas, Vite
-  prebundles, Server Island registries, `define` values from the config. Confirm,
-  then restart the owned server.
-- Editing `.env` or `package.json` may restart the watcher and leave localhost
-  down: check HTTP afterwards.
-- Standalone Bun scripts do not load the environment the way Astro does; use
-  Vite `loadEnv`.
-
-## Images and Vercel
-
-- A successful SSG build does not validate images rendered on demand (SSR pages,
-  Server Islands); check the deployed output.
-- `imageService: false` disables Vercel's optimizer, not Astro's Sharp pipeline;
-  keep Sharp external so its native binaries reach the Function.
+- A successful static build does not validate images rendered on demand; check
+  the deployed output.
 - Supplied asset filenames can contradict their content: open the files.
 
 ## Widgets and forms
@@ -47,7 +36,7 @@ project's own lessons file.
 
 - Test the last-to-first seam of looping tracks; share the gap variable between
   source and generated track.
-- Never create an opacity-0 entrance for a block that is already visible.
+- Entrance rules for visible blocks: `samline-motion`.
 - Keep presentation frames (counters, flips) separate from the logical value,
   accessible label and storage.
 

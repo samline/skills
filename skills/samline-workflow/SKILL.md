@@ -22,7 +22,15 @@ this skill, follow them and mention the conflict once.
 - Never add AI attribution to commits, tags or pull requests: no co-author
   trailers, no "Generated with" lines. Commits are the user's.
 - Commit subjects follow `type(scope): summary` (feat, fix, docs, chore,
-  refactor, test). Record the reason of a revert in its commit message.
+  refactor, test), unless the project already uses its own convention. Record
+  the reason of a revert in its commit message.
+- Check `git config user.name` before the first commit in a repository: stray
+  local identities exist.
+- Confirm the source, target and base branch before a worktree, merge or merge
+  order; prove a merge by comparing the merged tree with the tested branch.
+- Release one phase at a time: each finished phase gets its own version.
+- Never retry a mutation whose outcome is uncertain or that is not idempotent
+  (payments, external writes): check its state first, a retry can apply it twice.
 - After a pull request is merged or closed, delete its local branch (`-D`,
   squash merges hide ancestry), prune and fast-forward the default branch. Never
   delete a branch with an open PR or unmerged commits without asking.
@@ -91,11 +99,20 @@ every agent report before calling work done.
 - Public repositories never hold dated reports, audits, transcripts, client
   names or private paths. Personal global files (`~/.claude/CLAUDE.md`) never
   go into any repository, not even a private backup.
+- Memory holds current contracts: rewrite a rule in place when it changes,
+  never append dated entries, and drop superseded rules.
+- Never trim or restructure a project's agent instructions to save context
+  unless the user asks.
 - A lesson true for two or more projects moves up to this collection.
 - See [lessons-and-memory.md](references/lessons-and-memory.md) for the lesson,
   failure-record and improvement formats.
 
 ## Web craft
+
+The detailed rules live in their own skills: `samline-frontend` (HTML, CSS,
+platform), `samline-components`, `samline-motion`, `samline-i18n`, `samline-qa`
+(evidence), `samline-debugging` and `samline-library` (JavaScript packages).
+Use them when installed; the basics below hold everywhere.
 
 - Content stays visible and usable without JavaScript; respect
   `prefers-reduced-motion`; semantics and keyboard support are part of the API.
@@ -104,9 +121,10 @@ every agent report before calling work done.
 - Icons and arrows are SVG, never Unicode glyphs (`↗ ↓ × ✓`).
 - Copy feedback replaces the label ("Copy" → "Copied" for two seconds) at a
   fixed width.
-- Check real long labels at breakpoint boundaries, narrow and wide (320–1440 px),
-  enlarged text, keyboard, overlays and overflow in a real browser.
-- Never hide already visible content to replay an entrance.
+- Check real long labels at breakpoint boundaries, at 320px, the project's
+  breakpoints and a wide desktop (see `samline-qa`), enlarged text, keyboard, overlays and overflow in a real browser.
+- Motion rules, including never hiding visible content to replay an entrance:
+  `samline-motion`.
 - Motion skills (emilkowalski/skills) give principles, not APIs: write vanilla
   CSS and JS without an animation library.
 - See [web-traps.md](references/web-traps.md) for traps found in production.
@@ -114,7 +132,10 @@ every agent report before calling work done.
 ## Dev servers and processes
 
 - Never stop a process you did not start or whose command and project you have
-  not confirmed. Never delete lock files or use `--force` to free a port.
+  not confirmed. Stop an owned server through its own manager and restart it
+  with the same flags. Never delete lock files or use `--force` to free a port.
+- Stop measurement and preview servers you started before handing back, and
+  confirm their ports are free.
 - Restart an owned server after config, `.env` or dependency changes, then
   confirm HTTP readiness; a long-running server keeps stale state.
 

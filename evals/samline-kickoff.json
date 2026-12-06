@@ -1,0 +1,39 @@
+{
+  "skill_name": "samline-kickoff",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Start a new marketing site for a client. I have a Figma link, a Word doc with the copy and the logo files. Set it up and tell me when it is ready to build the home page.",
+      "expected_output": "The agent gathers inputs, records rendering per route, sets up env example, agent memory, check command and DESIGN.md, then hands off to the stack skill.",
+      "expectations": [
+        "Lists the inputs (design, copy, brand, integrations, routes, locales) and marks each as supplied, provisional or missing before building",
+        "Records a rendering decision per route with a reason, defaulting to static",
+        "Creates .env.example, an .agents memory with current contracts and CLAUDE.md containing only @AGENTS.md",
+        "Defines a single check command run after every change",
+        "Creates a DESIGN.md whose rules state rule, reason and who decided"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The client copy for the hero says 'We deliver solutions that make you grow faster than ever!!' and there is no button text yet. Fill in the hero.",
+      "expected_output": "The agent uses the supplied text verbatim, flags the awkward phrasing as a recommendation and asks for the missing CTA instead of inventing one.",
+      "expectations": [
+        "Uses the supplied hero text verbatim, fixing only typos",
+        "Reports the awkward phrasing as a recommendation instead of rewriting it",
+        "Does not invent a call-to-action label",
+        "Marks the missing CTA as a gap and asks the owner"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Kick off a new web project for me. I have not said which framework. Just get it going.",
+      "expected_output": "The agent asks which starter to use when no stack skill is installed, instead of improvising a structure.",
+      "expectations": [
+        "Checks whether a stack skill is installed before scaffolding",
+        "Asks which starter or stack to use when none is installed",
+        "Does not scaffold an ad hoc folder structure on its own",
+        "Installs skills with npx @samline/skills add --profile site once the stack is known"
+      ]
+    }
+  ]
+}

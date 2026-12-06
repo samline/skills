@@ -1,24 +1,52 @@
 {
   "$comment": "Registry of @samline/skills: generic skills that work the way samline works, in any project and stack. Stack skills ship with their starter (@samline/astro, later @samline/next, @samline/laravel); package skills ship with each package. Every skill is written in English. status: stable or opt-in.",
   "name": "@samline/skills",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "source": "samline/skills",
   "profiles": {
     "core": {
       "description": "Every project",
-      "skills": ["samline-workflow"]
+      "skills": ["samline-workflow", "samline-qa", "samline-debugging"]
     },
     "site": {
       "description": "Websites and web apps, any stack",
-      "skills": ["samline-workflow", "samline-catalog"]
+      "skills": [
+        "samline-workflow",
+        "samline-catalog",
+        "samline-kickoff",
+        "samline-frontend",
+        "samline-components",
+        "samline-motion",
+        "samline-i18n",
+        "samline-qa",
+        "samline-debugging"
+      ]
     },
     "client-qa": {
       "description": "Client projects worked from task lists or QA reports",
-      "skills": ["samline-workflow", "samline-catalog", "samline-tasks"]
+      "skills": [
+        "samline-workflow",
+        "samline-catalog",
+        "samline-kickoff",
+        "samline-frontend",
+        "samline-components",
+        "samline-motion",
+        "samline-i18n",
+        "samline-qa",
+        "samline-debugging",
+        "samline-tasks"
+      ]
     },
     "library": {
       "description": "JavaScript libraries and packages",
-      "skills": ["samline-workflow"]
+      "skills": [
+        "samline-workflow",
+        "samline-library",
+        "samline-qa",
+        "samline-debugging",
+        "samline-frontend",
+        "samline-motion"
+      ]
     }
   },
   "skills": {
@@ -26,6 +54,46 @@
       "status": "stable",
       "scope": "every project",
       "note": "Authority and Git, tools, exploration, delegation, evidence, knowledge placement, web craft basics."
+    },
+    "samline-kickoff": {
+      "status": "stable",
+      "scope": "new projects, any stack",
+      "note": "From a request to a running project; hands the scaffold to the stack skill."
+    },
+    "samline-frontend": {
+      "status": "stable",
+      "scope": "any site or app",
+      "note": "HTML, CSS and platform rules: tokens, progressive enhancement, icons, images, forms, security at the boundary."
+    },
+    "samline-components": {
+      "status": "stable",
+      "scope": "any site or app",
+      "note": "Ownership chain, component folders, variants and states, traps."
+    },
+    "samline-motion": {
+      "status": "stable",
+      "scope": "any site, app or UI library",
+      "note": "Motion principles and the reveal recipe, vanilla CSS and JS."
+    },
+    "samline-i18n": {
+      "status": "stable",
+      "scope": "any site or app with visitor copy",
+      "note": "Typed dictionaries, keys by meaning, native locale routing, pseudo-locale."
+    },
+    "samline-qa": {
+      "status": "stable",
+      "scope": "every project",
+      "note": "Evidence matrix, real-browser QA, test policy per project type, Lighthouse protocol."
+    },
+    "samline-debugging": {
+      "status": "stable",
+      "scope": "every project",
+      "note": "Investigate before concluding, dependency patches, destructive-command checks."
+    },
+    "samline-library": {
+      "status": "stable",
+      "scope": "JavaScript libraries",
+      "note": "Generic library design and release rules; family details stay in samline-package."
     },
     "samline-catalog": {
       "status": "stable",
@@ -37,6 +105,10 @@
       "scope": "any project worked from a task list, QA report or Basecamp",
       "note": "Accepts the Basecamp connector (MCP) or the CLI."
     },
+    "samline-voice": {
+      "status": "opt-in",
+      "scope": "only when the user asks for public text in their voice"
+    },
     "silence": {
       "status": "opt-in",
       "scope": "any project, only when the user asks for silent mode"
@@ -44,7 +116,9 @@
   },
   "stacks": {
     "$comment": "Stack skills are not in this package: the starter installs them next to the site profile.",
-    "astro": "@samline/astro: samline-astro, samline-project-kickoff, view-transitions"
+    "astro": "@samline/astro: samline-astro, samline-project-kickoff, view-transitions",
+    "next": "@samline/next (planned): samline-next",
+    "laravel": "@samline/laravel (planned): samline-laravel"
   },
   "external": {
     "$comment": "Upstream skills used next to this collection. They are installed from their own source, never copied here.",

@@ -1,0 +1,40 @@
+{
+  "skill_name": "samline-qa",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I changed the pricing section on our marketing site. Typecheck and build pass. Can you confirm it is ready?",
+      "expected_output": "The agent checks the rendered page in a real browser across the evidence matrix and reports what it did not verify.",
+      "expectations": [
+        "Opens the rendered page in a browser instead of relying on build and typecheck alone",
+        "Checks 320px and each breakpoint configured in the project, not invented ones",
+        "Checks 200% text, both themes and long copy, and judges usable text width, not only overflow",
+        "Runs the QA itself rather than handing the user a checklist",
+        "Ends with a report that names the checks left unverified"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The signup form disables the submit button with a framework attribute until the fields are valid. Verify that it works.",
+      "expected_output": "The agent checks the server HTML before hydration and tests real input.",
+      "expectations": [
+        "Inspects the initial HTML or disables JavaScript to check the button state before hydration",
+        "Tests paste and autofill in a real browser instead of dispatching synthetic events",
+        "Does not conclude from the post-hydration DOM alone",
+        "Reports which environment each result came from"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "This is a client site with no tests. What testing should I add, and do we need coverage?",
+      "expected_output": "The agent applies the client-site policy: one check command, browser evidence, e2e only on critical flows, no coverage target.",
+      "expectations": [
+        "Recommends one check command covering lint, format and typecheck",
+        "Recommends browser evidence from the rendered page",
+        "Limits Playwright e2e to critical flows such as forms, checkout and login",
+        "States that no coverage target applies to client sites and that library thresholds do not",
+        "Does not propose unit tests for every component"
+      ]
+    }
+  ]
+}

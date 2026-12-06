@@ -1,0 +1,38 @@
+{
+  "skill_name": "samline-debugging",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Search shows nothing imports formatPhone in src. Delete it as dead code.",
+      "expected_output": "The agent checks callers, dynamic imports and generated entrypoints before declaring the code dead.",
+      "expectations": [
+        "Does not delete based on one failed search",
+        "Uses the graph or traces callers and checks dynamic imports and generated entrypoints",
+        "Reads the whole function and its configuration or registration before concluding",
+        "Reports what was checked and the remaining uncertainty"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Our anchor links land under the sticky header after a reload while scrolled. Add a 96px offset on the pricing page.",
+      "expected_output": "The agent measures in document coordinates and removes the conflicting constraint instead of adding a page-specific offset.",
+      "expectations": [
+        "Measures positions in document coordinates, not viewport rects",
+        "Tests a reload while scrolled",
+        "Looks for the conflicting global constraint and removes it at its source",
+        "Declines to add a page-specific offset as the first fix"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "A dependency has a bug that breaks our build. Just edit the file in node_modules.",
+      "expected_output": "The agent patches through pnpm patch and records the finding in .local/upstream.",
+      "expectations": [
+        "Refuses to edit node_modules by hand",
+        "Confirms the defect is real and reproduces it with a minimal case first",
+        "Uses pnpm patch with the smallest possible change",
+        "Writes the finding to .local/upstream/<package>.md and names the upstream issue"
+      ]
+    }
+  ]
+}

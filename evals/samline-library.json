@@ -1,0 +1,39 @@
+{
+  "skill_name": "samline-library",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create the controller for a new tooltip library with a destroy method and an options object.",
+      "expected_output": "The agent designs a closure-based, SSR-safe controller with an idempotent destroy and attribute-driven options.",
+      "expectations": [
+        "Uses arrow functions and closures, no class and no this",
+        "Does not touch the DOM at import time and makes calls no-ops without a DOM",
+        "Makes destroy idempotent, restoring markup, removing written attributes and ignoring late async work",
+        "Lets data attributes win over options and makes update partial",
+        "Keeps DOM-free logic in a separate core"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Prepare release 1.4.0 of our library and publish it from CI.",
+      "expected_output": "The agent runs the release checklist and refuses CI publishing.",
+      "expectations": [
+        "Adds or checks Keep a Changelog entries and the semver bump",
+        "Tests the pack manifest and validates the lockfile with an empty cache",
+        "Runs the full check before tagging",
+        "States that CI never publishes and asks for separate approvals for tag, push and publish"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "My form helper calls requestSubmit and then reads values after a reset event. It is flaky. Fix it.",
+      "expected_output": "The agent applies the DOM trap rules.",
+      "expectations": [
+        "Notes requestSubmit dispatches synchronously",
+        "Defers reading values after reset because reset fires before defaults restore",
+        "Listens to input only, not input plus change",
+        "Mentions filtering MutationObserver records if observers are involved"
+      ]
+    }
+  ]
+}

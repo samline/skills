@@ -38,23 +38,38 @@ node /path/to/skills/bin/skills.mjs add --profile site --dir .
 
 ## Skills
 
-| Skill              | Use for                                                                     |
-| ------------------ | --------------------------------------------------------------------------- |
-| `samline-workflow` | How samline works in every project: authority, Git, tools, evidence, memory |
-| `samline-catalog`  | Which @samline package solves each UI behavior                              |
-| `samline-tasks`    | Task lists, QA reports and Basecamp to-dos, one task per cycle              |
-| `silence`          | Opt-in minimal response mode                                                |
+| Skill                | Use for                                                                     |
+| -------------------- | --------------------------------------------------------------------------- |
+| `samline-workflow`   | How samline works in every project: authority, Git, tools, evidence, memory |
+| `samline-kickoff`    | From a request to a running project; hands the scaffold to the stack skill  |
+| `samline-frontend`   | HTML, CSS and platform: tokens, progressive enhancement, images, forms      |
+| `samline-components` | Ownership chain, component folders, variants and states                     |
+| `samline-motion`     | Motion principles and the scroll reveal recipe, vanilla CSS and JS          |
+| `samline-i18n`       | Visitor copy in typed dictionaries, native locale routing                   |
+| `samline-qa`         | Evidence before "done": browser matrix, test policy, Lighthouse protocol    |
+| `samline-debugging`  | Investigate before concluding; dependency patches; destructive commands     |
+| `samline-library`    | Design and release rules for any JavaScript library                         |
+| `samline-catalog`    | Which @samline package solves each UI behavior                              |
+| `samline-tasks`      | Task lists, QA reports and Basecamp to-dos, one task per cycle              |
+| `samline-voice`      | Opt-in: public text (posts, READMEs, releases) in samline's voice           |
+| `silence`            | Opt-in minimal response mode                                                |
 
 ## Profiles
 
-| Profile     | Skills                                           |
-| ----------- | ------------------------------------------------ |
-| `core`      | samline-workflow                                 |
-| `site`      | samline-workflow, samline-catalog                |
-| `client-qa` | samline-workflow, samline-catalog, samline-tasks |
-| `library`   | samline-workflow                                 |
+| Profile     | Skills                                                                        |
+| ----------- | ----------------------------------------------------------------------------- |
+| `core`      | workflow, qa, debugging                                                       |
+| `site`      | workflow, catalog, kickoff, frontend, components, motion, i18n, qa, debugging |
+| `client-qa` | `site` + tasks                                                                |
+| `library`   | workflow, library, qa, debugging, frontend, motion                            |
 
-`silence` is opt-in: `npx @samline/skills add silence`.
+Names in the table omit the `samline-` prefix. `samline-voice` and `silence` are
+opt-in: `npx @samline/skills add samline-voice`.
+
+## Evals
+
+`evals/<skill>.json` holds three realistic prompts per skill with the behavior
+expected from an agent that uses it. They are not shipped to npm.
 
 ## Why `.agents/skills` and not `.agents/sam/skills`
 

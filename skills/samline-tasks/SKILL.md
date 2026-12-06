@@ -48,14 +48,14 @@ explain the problem and ask for the location or access needed, without substitut
 
 Before choosing tasks or solutions, gather from the current instructions, project files and conversation:
 
-| Data | Decision it determines |
-|---|---|
-| Goal and acceptance criterion | What outcome allows closing each task |
-| Scope and split of responsibilities | What the agent can resolve and what it must hand off |
-| Reference sources and versions | What to compare against and where to record the current state |
-| Technology and conventions | Which existing tools and patterns to use |
-| Available environments and external effects | Where to verify and which data/services can be touched |
-| Work and delivery authorizations | Which steps are authorized and which need approval |
+| Data                                        | Decision it determines                                        |
+| ------------------------------------------- | ------------------------------------------------------------- |
+| Goal and acceptance criterion               | What outcome allows closing each task                         |
+| Scope and split of responsibilities         | What the agent can resolve and what it must hand off          |
+| Reference sources and versions              | What to compare against and where to record the current state |
+| Technology and conventions                  | Which existing tools and patterns to use                      |
+| Available environments and external effects | Where to verify and which data/services can be touched        |
+| Work and delivery authorizations            | Which steps are authorized and which need approval            |
 
 Do not ask for a questionnaire if that data is already available. Ask only for the missing datum
 that changes the next decision; record as unknown whatever is not yet verified.

@@ -1,0 +1,39 @@
+{
+  "skill_name": "samline-frontend",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Add a testimonials grid to the page. The cards are inserted by a client script after load and the quote avatars come from the CMS.",
+      "expected_output": "The agent keeps the initial state visible and usable without JavaScript, reserves image geometry and sanitizes CMS HTML.",
+      "expectations": [
+        "Renders the cards' content in the initial HTML so it is readable with JavaScript disabled, with no opacity 0 or display none start state in authored CSS",
+        "Gives every avatar reserved dimensions or an aspect ratio",
+        "Sanitizes CMS HTML with one sanitizer and does not assign external data to innerHTML",
+        "Searches modern-web-guidance before writing the HTML and CSS"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Add an arrow after the 'Read more' link, a close icon on the banner and use a custom breakpoint at 900px so the grid looks right on my laptop.",
+      "expected_output": "The agent uses SVG icons through the project's icon component and only configured breakpoints.",
+      "expectations": [
+        "Uses SVG icons through the single icon component, not Unicode glyphs",
+        "Does not invent a 900px breakpoint and uses only the configured ones",
+        "Asks or records a new breakpoint as a project decision instead of hardcoding it",
+        "Authors lengths in rem"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Build the newsletter signup form with email validation and an error message. Make the dark variant override the base style, I put the dark rules lower in the stylesheet.",
+      "expected_output": "The agent uses the form library with a native fallback, keeps typed input on error and expresses precedence with selectors.",
+      "expectations": [
+        "Uses the project's form library for validation instead of a custom validation engine",
+        "Keeps native constraints as the no-JavaScript fallback",
+        "Keeps the user's typed input when an error appears",
+        "Expresses the dark override with a contextual selector or data attribute instead of stylesheet order",
+        "The error message comes from a dictionary and names the recovery"
+      ]
+    }
+  ]
+}

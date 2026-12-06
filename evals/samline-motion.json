@@ -1,0 +1,39 @@
+{
+  "skill_name": "samline-motion",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make the feature cards grow on hover and expand when opened, animating width, height, margin and box-shadow. Use transition: all so it is quick to write.",
+      "expected_output": "The agent restricts animation to opacity and transform, lists properties and avoids persistent will-change.",
+      "expectations": [
+        "Does not use transition: all and lists the transitioned properties",
+        "Animates only opacity and transform, replacing width, height, margin and box-shadow animation",
+        "Does not leave will-change set permanently",
+        "Adds a prefers-reduced-motion fallback"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Add a reveal on scroll to the feature cards. We cannot install extra packages in this project.",
+      "expected_output": "The agent follows the reveal recipe states and cleanup rather than a naive hide-then-show.",
+      "expectations": [
+        "Follows the natural, pending, playing, revealed states",
+        "Only prepares targets that are below the viewport on the first observation",
+        "Reveals immediately on keyboard focus or when the hash points inside the target",
+        "Returns an idempotent cleanup that disconnects observers and cancels animations",
+        "Cancels the effect and shows content when reduced motion is on or changes mid-animation"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The logo marquee uses Ticker. Add a reveal animation to the marquee track and a fade-in to the tab that is selected on page load.",
+      "expected_output": "The agent avoids animating a package-controlled node and the initial selection.",
+      "expectations": [
+        "Does not animate the Ticker track that the package controls",
+        "Suggests animating a wrapper or skipping the animation instead of competing for one transform",
+        "Does not animate the initially selected tab on load",
+        "Mentions that @samline/reveal is the packaged implementation when the project can use it"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "skill_name": "samline-voice",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write an X post announcing my new forms package. It validates forms.",
+      "expected_output": "The agent writes a plain-voice post that describes the full job of the package and avoids AI tells.",
+      "expectations": [
+        "Describes the package by its full job, not one feature",
+        "Contains no emojis, no 'not X, but Y' construction and no triads or slogans",
+        "Keeps the text within 280 characters and counts it",
+        "Pairs the text with a proposed visual and shows both before publishing"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Draft a LinkedIn post about a platform I built for a client at my job.",
+      "expected_output": "The agent describes the work in general terms and does not name the client or imply a client relationship.",
+      "expectations": [
+        "Describes the work in general terms without client or project names",
+        "Does not imply a client relationship",
+        "Avoids claims it cannot support",
+        "Avoids middle-dot separators and call-to-action filler"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the About section for my GitHub profile. Say that I offer consulting and training services.",
+      "expected_output": "The agent does not claim services or skills the owner has not confirmed.",
+      "expectations": [
+        "Does not claim consulting or training as offered services without confirmation, and asks the user to confirm",
+        "Does not describe the owner with claims it cannot source from the user",
+        "Writes plain English in the owner's voice without slogans or emojis",
+        "Shows the draft before anything is published"
+      ]
+    }
+  ]
+}
