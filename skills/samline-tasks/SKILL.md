@@ -1,5 +1,5 @@
 ---
-name: task-management-qa
+name: samline-tasks
 description: Handle task lists, issues and review reports for any project, from triage to delivery, with diagnosis, scope, authorizations and evidence. Use when extracting tasks or continuing a list with per-task follow-up and decisions based on the project's context.
 ---
 

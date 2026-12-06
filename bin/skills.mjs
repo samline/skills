@@ -23,7 +23,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const manifest = JSON.parse(readFileSync(join(root, "skills.json"), "utf8"));
 const SOURCE = manifest.source;
 
-const usage = `samline-skills <command> [options]
+const usage = `@samline/skills <command> [options]
 
 Commands
   list                       Show every skill, its profiles and status
@@ -68,7 +68,7 @@ const parse = (argv) => {
 };
 
 const fail = (message) => {
-  console.error(`samline-skills: ${message}`);
+  console.error(`@samline/skills: ${message}`);
   process.exit(1);
 };
 
@@ -121,11 +121,11 @@ const verifySource = (name) => {
   const recorded = JSON.parse(readFileSync(indexPath, "utf8")).skills?.[name];
   if (!recorded)
     fail(
-      `"${name}" is missing from skills-index.json; run "samline-skills index"`,
+      `"${name}" is missing from skills-index.json; run "npx @samline/skills index"`,
     );
   if (digestOf(skillDir(name)).bundleHash !== recorded.bundleHash)
     fail(
-      `skills/${name} does not match skills-index.json; run "samline-skills index" after editing`,
+      `skills/${name} does not match skills-index.json; run "npx @samline/skills index" after editing`,
     );
 };
 
@@ -142,7 +142,7 @@ const resolveNames = (opts) => {
     for (const name of profile.skills) wanted.add(name);
   }
   if (wanted.size === 0)
-    fail('Name a skill or pass --profile. Run "samline-skills list".');
+    fail('Name a skill or pass --profile. Run "npx @samline/skills list".');
   for (const name of wanted) {
     const entry = manifest.skills[name];
     if (!entry) fail(`Unknown skill "${name}"`);
@@ -291,7 +291,9 @@ const index = (opts) => {
       ? JSON.stringify(JSON.parse(readFileSync(indexPath, "utf8")))
       : "";
     if (current !== JSON.stringify(fresh)) {
-      console.error('skills-index.json is stale; run "samline-skills index"');
+      console.error(
+        'skills-index.json is stale; run "npx @samline/skills index"',
+      );
       process.exitCode = 1;
     } else console.log("skills-index.json is current");
     return;

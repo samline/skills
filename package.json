@@ -1,12 +1,12 @@
 {
-  "name": "samline-skills",
-  "version": "0.1.0",
-  "description": "Agent skills that encode how samline builds packages and sites.",
+  "name": "@samline/skills",
+  "version": "0.2.0",
+  "description": "Agent skills that work the way samline works: workflow, kickoff, frontend, components, QA and more, for any project and stack.",
   "license": "MIT",
   "author": "Samuel Olvera (samline)",
   "type": "module",
   "bin": {
-    "samline-skills": "bin/samline-skills.mjs"
+    "samline-skills": "bin/skills.mjs"
   },
   "files": [
     "bin",
@@ -17,5 +17,12 @@
   ],
   "engines": {
     "node": ">=20.12"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samline/skills.git"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

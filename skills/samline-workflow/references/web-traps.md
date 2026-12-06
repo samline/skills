@@ -53,7 +53,7 @@ project's own lessons file.
 
 ## View Transitions
 
-Use the `view-transitions` skill. In short: names must be unique per state and
+Use the stack's view-transitions skill when it has one (`@samline/astro` ships it). In short: names must be unique per state and
 set only while navigating; a named element becomes a containing block for fixed
 descendants; widgets observing `<body>` lose their observer on swap.
 
