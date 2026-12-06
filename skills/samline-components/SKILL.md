@@ -47,6 +47,8 @@ Rules, each because the chain breaks when a level reaches sideways:
   stays in the page.
 - A container component supplies centered width and horizontal gutters; the
   section supplies semantics and vertical spacing. Neither is a styled card.
+- Use the stack's own layout primitives instead of new wrappers; the stack
+  skill names them (in @samline/astro: `Section`, `Box`, `H`).
 - Equivalents: a page is a route file (Astro page, Next `page`, Laravel view),
   a layout wraps it (Astro layout, Next `layout`, Blade layout component), a
   section is a folder, not a generic `Card`.

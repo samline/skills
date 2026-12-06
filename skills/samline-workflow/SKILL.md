@@ -1,6 +1,6 @@
 ---
 name: samline-workflow
-description: How Samuel Olvera (samline) works in every project — authority and Git, package manager, exploration, delegation, evidence before "done", where knowledge is written, and the craft rules for web UI. Use at the start of any task in a samline or client project, before committing, releasing or reporting work as finished, and when deciding where a lesson or note belongs. Project AGENTS.md and the user's current instructions win over it.
+description: How samline works in every project — authority and Git, package manager, exploration, delegation, evidence before "done", where knowledge is written, and the craft rules for web UI. Use at the start of any task in a samline or client project, before committing, releasing or reporting work as finished, and when deciding where a lesson or note belongs. Project AGENTS.md and the user's current instructions win over it.
 license: MIT
 ---
 
