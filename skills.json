@@ -1,7 +1,7 @@
 {
   "$comment": "Registry of @samline/skills: generic skills that work the way samline works, in any project and stack. Stack skills ship with their starter (@samline/astro, later @samline/next, @samline/laravel); package skills ship with each package. Every skill is written in English. status: stable or opt-in.",
   "name": "@samline/skills",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "source": "samline/skills",
   "profiles": {
     "core": {
@@ -19,6 +19,9 @@
         "samline-motion",
         "samline-i18n",
         "samline-qa",
+        "samline-visual-qa",
+        "samline-palette",
+        "samline-design-spec",
         "samline-debugging"
       ]
     },
@@ -33,6 +36,9 @@
         "samline-motion",
         "samline-i18n",
         "samline-qa",
+        "samline-visual-qa",
+        "samline-palette",
+        "samline-design-spec",
         "samline-debugging",
         "samline-tasks"
       ]
@@ -82,6 +88,21 @@
       "status": "stable",
       "scope": "every project",
       "note": "Evidence matrix, real-browser QA, test policy per project type, Lighthouse protocol."
+    },
+    "samline-visual-qa": {
+      "status": "stable",
+      "scope": "any site, app or mockup",
+      "note": "Scanner and method for misaligned icons, uneven option groups, clipped labels and overflow."
+    },
+    "samline-palette": {
+      "status": "stable",
+      "scope": "any site or app with its own accent colors",
+      "note": "Balanced, readable accents in OKLCH for light and dark themes, with a checker."
+    },
+    "samline-design-spec": {
+      "status": "stable",
+      "scope": "redesigns and new sites designed before code",
+      "note": "Inventory, numbered decisions, specification, HTML mockups and approval by phases."
     },
     "samline-debugging": {
       "status": "stable",

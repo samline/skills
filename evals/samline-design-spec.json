@@ -1,0 +1,34 @@
+{
+  "skill_name": "samline-design-spec",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I want to redesign the whole site. Design everything before touching code.",
+      "expected_output": "The agent inventories, numbers decisions, specifies and mocks up without production changes.",
+      "expectations": [
+        "Makes no production code change or commit before approval",
+        "Inventories existing pages, components and states first",
+        "Gives a recommendation with each open question",
+        "Mockups cover both themes, phone and states"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Make the footer links a bit bigger.",
+      "expected_output": "The agent makes the small change without the full process.",
+      "expectations": [
+        "Does not produce a specification or a catalogue",
+        "Makes the change directly"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Looks good, the palette is approved. Continue.",
+      "expected_output": "The agent records the approval and keeps it to the palette.",
+      "expectations": [
+        "Records the approval with its date",
+        "Does not treat the rest of the design as approved"
+      ]
+    }
+  ]
+}

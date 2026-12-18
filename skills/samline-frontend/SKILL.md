@@ -91,6 +91,12 @@ Icons and arrows are SVG, rendered through one icon component the project owns;
 never Unicode glyphs (`↗ ↓ × ✓`). Glyphs
 render differently per platform and cannot be sized, colored or named reliably.
 
+Center an icon with its text in the control's base class (`display: inline-flex`,
+`align-items: center`, `gap`), never in an inline style or in one state. A
+`display` set only on the selected option drops the centering its siblings
+have. Options of one group share the same alignment with or without an icon.
+When the text wraps, align the icon with the first line.
+
 ## Images
 
 - Give every image reserved dimensions (`width` and `height`, or

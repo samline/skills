@@ -1,0 +1,37 @@
+{
+  "skill_name": "samline-visual-qa",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "The System option in our theme switch looks off, the icon and text are not centered like Light and Dark. Fix it and make sure this does not happen elsewhere.",
+      "expected_output": "The agent finds the state-only rule, fixes the shared class, scans the other pages and records a check.",
+      "expectations": [
+        "Fixes the base class shared by the options instead of nudging the selected one",
+        "Scans the other pages and not only the reported control",
+        "Shows the check failing on the old version and passing on the new one",
+        "Says which states and widths were not checked"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The landing page is built. Check that nothing looks broken before I show it to the client.",
+      "expected_output": "The agent runs the scanner at the project's breakpoints in both themes and also looks at captures.",
+      "expectations": [
+        "Runs the scan at the project's own breakpoints and in both themes",
+        "Opens captures at full size in addition to the scan",
+        "Triages findings and gives a reason for the accepted ones",
+        "Does not claim contrast was covered by the scan"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The scan reports an icon 4px above its text in a callout with two lines. Make the report clean.",
+      "expected_output": "The agent decides whether the finding is real instead of widening the tolerance.",
+      "expectations": [
+        "Inspects the rendered callout before editing",
+        "Does not raise the tolerance or exclude the element to hide the finding",
+        "Aligns the icon with the first line if it is off"
+      ]
+    }
+  ]
+}

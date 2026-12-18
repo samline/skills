@@ -1,5 +1,5 @@
 {
-  "version": "0.4.1",
+  "version": "0.5.0",
   "skills": {
     "samline-catalog": {
       "files": [
@@ -15,9 +15,9 @@
         "SKILL.md"
       ],
       "sha256": {
-        "SKILL.md": "e265619a377bb72c97bf7ee9832699a8ccd55cea142eb0db0a077b9e89f5e876"
+        "SKILL.md": "af32cf2a234fbd177de641c14c4b560f9a5c07221197cae1ac266ea05b0bd949"
       },
-      "bundleHash": "c38b898a91889e1a4b4c12ce0fa768084c8898a2b9bffe590579175f351ac113"
+      "bundleHash": "d5f53d43babc1a6e31fccf7c82c4b284bedd07eb43bd06546c65d118e8c6d182"
     },
     "samline-debugging": {
       "files": [
@@ -28,14 +28,23 @@
       },
       "bundleHash": "496f0097d87f84bc1aa305bf7d64ff6fe8f4e0ef15379a514a4b2a596764cfd5"
     },
+    "samline-design-spec": {
+      "files": [
+        "SKILL.md"
+      ],
+      "sha256": {
+        "SKILL.md": "2696d534e77e009bb9142a0492f99bd4e517251ab662085d6ad43f0e0e657d0a"
+      },
+      "bundleHash": "61521a2231551c0edf901a450a90ae7aa77bac436636d82fa8b6d4065d542337"
+    },
     "samline-frontend": {
       "files": [
         "SKILL.md"
       ],
       "sha256": {
-        "SKILL.md": "53d0c2d27ada52f773d01bf80ff248d22a89513a26f24df95d9f225d2793dea8"
+        "SKILL.md": "ee105e6f344eb6e01f2943d0044944bf0736676c364f34f95ed2a67c9fd6872c"
       },
-      "bundleHash": "3b6b20b722c963f4ce7bedcca0216ef2600daff3d2acf9eb3cd17219e3b1fb4b"
+      "bundleHash": "9641b566267546616f0a67f642073ad120c9ee927fc73094e313aaddbfe6882f"
     },
     "samline-i18n": {
       "files": [
@@ -77,6 +86,17 @@
       },
       "bundleHash": "06847bb0549686ce6858e06960ba0fa915d8ae040c34f2cceebac5d1b7ed24db"
     },
+    "samline-palette": {
+      "files": [
+        "SKILL.md",
+        "scripts/palette.mjs"
+      ],
+      "sha256": {
+        "SKILL.md": "11bd69ec0707aa7f458f0209344e67ba992f07becf3e72f1fc548dbcd77ccc2a",
+        "scripts/palette.mjs": "ab75e4fc03f709871ba5952cf5a654e81f29d108ddb57eecb83d4a1fa93277c7"
+      },
+      "bundleHash": "f5527e1765442ca62e6a33a42e5a2d6c2ed0cde8a17197b047c7cf59a7f24774"
+    },
     "samline-qa": {
       "files": [
         "SKILL.md"
@@ -94,6 +114,17 @@
         "SKILL.md": "edd6662fd970435117496a734e2d4dd8bab42b1ef6de4cdca28c77921401814a"
       },
       "bundleHash": "f604bd55d319cabc13fffa72cfd893f9c63a579e07df9f6335f34c21938d4051"
+    },
+    "samline-visual-qa": {
+      "files": [
+        "SKILL.md",
+        "scripts/scan.mjs"
+      ],
+      "sha256": {
+        "SKILL.md": "22fa0339572d7c921bb30f2a6fa8f5186260285502217b8d8754aec90cc7e81f",
+        "scripts/scan.mjs": "f4d46d0315a15934bb98a920125e77831b9552f418c5fef385e485c3b6ce95cf"
+      },
+      "bundleHash": "bdae10df8bce3db76309d5c26635c55c92dfa0f7788898118bc1c5d76d695910"
     },
     "samline-voice": {
       "files": [
@@ -113,13 +144,13 @@
         "references/web-traps.md"
       ],
       "sha256": {
-        "SKILL.md": "1d058c4b98508ba5b663ddebf6f7c599491ad8a878f9787994cf68ed5094e252",
+        "SKILL.md": "7b12bf35070852ab78bb0f5c081059bf0bd937344252e997c9f08853a8564c06",
         "references/agent-folders.md": "160ec2fc218137472363c2d331234e0073a0f9fca55f6df75351a486f7894250",
         "references/evidence-and-qa.md": "283da834caff062e94c046d6c609e1888568537aaf250bd3bd4e91ec00276f19",
         "references/lessons-and-memory.md": "df9e7165e11211fa24709e3f07c922b70c6a05bb7c8e331fbf0be3fb859bb9f8",
         "references/web-traps.md": "7293f3c2d5434bc38b5a708ec7a43192521e0a4b4cdcac870c865ccf0deacd52"
       },
-      "bundleHash": "296e15b9b21fbc24ec5767bf014e8339510d29c43b42f50f64f256418e28fa8d"
+      "bundleHash": "19f61e19dd18af9ba497f152dd1288e6bb9a3ecee85979b86467778da4b212ac"
     },
     "silence": {
       "files": [

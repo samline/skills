@@ -38,30 +38,33 @@ node /path/to/skills/bin/skills.mjs add --profile site --dir .
 
 ## Skills
 
-| Skill                | Use for                                                                     |
-| -------------------- | --------------------------------------------------------------------------- |
-| `samline-workflow`   | How samline works in every project: authority, Git, tools, evidence, memory |
-| `samline-kickoff`    | From a request to a running project; hands the scaffold to the stack skill  |
-| `samline-frontend`   | HTML, CSS and platform: tokens, progressive enhancement, images, forms      |
-| `samline-components` | Ownership chain, component folders, variants and states                     |
-| `samline-motion`     | Motion principles and the scroll reveal recipe, vanilla CSS and JS          |
-| `samline-i18n`       | Visitor copy in typed dictionaries, native locale routing                   |
-| `samline-qa`         | Evidence before "done": browser matrix, test policy, Lighthouse protocol    |
-| `samline-debugging`  | Investigate before concluding; dependency patches; destructive commands     |
-| `samline-library`    | Design and release rules for any JavaScript library                         |
-| `samline-catalog`    | Which @samline package solves each UI behavior                              |
-| `samline-tasks`      | Task lists, QA reports and Basecamp to-dos, one task per cycle              |
-| `samline-voice`      | Opt-in: public text (posts, READMEs, releases) in samline's voice           |
-| `silence`            | Opt-in minimal response mode                                                |
+| Skill                 | Use for                                                                     |
+| --------------------- | --------------------------------------------------------------------------- |
+| `samline-workflow`    | How samline works in every project: authority, Git, tools, evidence, memory |
+| `samline-kickoff`     | From a request to a running project; hands the scaffold to the stack skill  |
+| `samline-frontend`    | HTML, CSS and platform: tokens, progressive enhancement, images, forms      |
+| `samline-components`  | Ownership chain, component folders, variants and states                     |
+| `samline-motion`      | Motion principles and the scroll reveal recipe, vanilla CSS and JS          |
+| `samline-i18n`        | Visitor copy in typed dictionaries, native locale routing                   |
+| `samline-qa`          | Evidence before "done": browser matrix, test policy, Lighthouse protocol    |
+| `samline-visual-qa`   | Scan and fix misaligned icons, uneven groups, clipped labels, overflow      |
+| `samline-palette`     | Balanced, readable accent colors for light and dark themes                  |
+| `samline-design-spec` | Design and document a site before building it                               |
+| `samline-debugging`   | Investigate before concluding; dependency patches; destructive commands     |
+| `samline-library`     | Design and release rules for any JavaScript library                         |
+| `samline-catalog`     | Which @samline package solves each UI behavior                              |
+| `samline-tasks`       | Task lists, QA reports and Basecamp to-dos, one task per cycle              |
+| `samline-voice`       | Opt-in: public text (posts, READMEs, releases) in samline's voice           |
+| `silence`             | Opt-in minimal response mode                                                |
 
 ## Profiles
 
-| Profile     | Skills                                                                        |
-| ----------- | ----------------------------------------------------------------------------- |
-| `core`      | workflow, qa, debugging                                                       |
-| `site`      | workflow, catalog, kickoff, frontend, components, motion, i18n, qa, debugging |
-| `client-qa` | `site` + tasks                                                                |
-| `library`   | workflow, library, qa, debugging                                              |
+| Profile     | Skills                                                                                                         |
+| ----------- | -------------------------------------------------------------------------------------------------------------- |
+| `core`      | workflow, qa, debugging                                                                                        |
+| `site`      | workflow, catalog, kickoff, frontend, components, motion, i18n, qa, visual-qa, palette, design-spec, debugging |
+| `client-qa` | `site` + tasks                                                                                                 |
+| `library`   | workflow, library, qa, debugging                                                                               |
 
 Names in the table omit the `samline-` prefix. `samline-voice` and `silence` are
 opt-in: `npx @samline/skills add samline-voice`.

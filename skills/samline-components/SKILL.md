@@ -1,6 +1,6 @@
 ---
 name: samline-components
-description: "How to structure pages, layouts, sections and reusable components in any stack: the ownership chain, component folders with co-located assets and explicit registration, interaction states in variants, severity decoupled from visual type, and inventory before markup. Use when creating or refactoring a page, layout, section, component or its props, or before writing markup that a package or existing component might cover. The project's AGENTS.md and stack skill win over it."
+description: "How to structure pages, layouts, sections and reusable components in any stack: the ownership chain, Section and Box layout primitives, component folders with co-located assets and explicit registration, interaction states in variants, severity decoupled from visual type, and inventory before markup. Use when creating or refactoring a page, layout, section, component or its props, or before writing markup that a package or existing component might cover. The project's AGENTS.md and stack skill win over it."
 license: MIT
 ---
 
@@ -52,10 +52,8 @@ Rules, each because the chain breaks when a level reaches sideways:
   another section's private files.
 - Content UI, styles and browser controllers live with their owner. Route data
   stays in the page.
-- A container component supplies centered width and horizontal gutters; the
-  section supplies semantics and vertical spacing. Neither is a styled card.
-- Use the stack's own layout primitives instead of new wrappers; the stack
-  skill names them (in @samline/astro: `Section`, `Box`, `H`).
+- Use the project's own layout primitives instead of new wrappers; see
+  "Section and Box" below.
 - Equivalents: a page is a route file (Astro page, Next `page`, Laravel view),
   a layout wraps it (Astro layout, Next `layout`, Blade layout component), a
   section is a folder, not a generic `Card`.
@@ -65,6 +63,39 @@ pages/home          -> layout Main, sections Hero, Pricing
 layouts/Main        -> Head, Header, page content, Footer
 sections/Hero       -> private: HeroMedia; public: Button, Container
 ```
+
+## Section and Box
+
+Every content block of a page is a `Section` with one or more `Box` inside.
+They split two jobs that otherwise get mixed in one wrapper:
+
+| Primitive | Owns                                                                 | Never                                        |
+| --------- | -------------------------------------------------------------------- | -------------------------------------------- |
+| `Section` | The `section` element, its unique anchor, its name and block padding | Width, inline gutters                        |
+| `Box`     | Centered maximum width and inline gutters, on one plain `div`        | Semantics, block padding, background, border |
+
+```jsx
+<Section id="pricing" aria-labelledby="pricing-title">
+  <Box>
+    <h2 id="pricing-title">…</h2>
+  </Box>
+</Section>
+```
+
+- Full-bleed backgrounds and media go on the Section, outside the Box; the
+  content stays aligned with the rest of the page inside it.
+- For two widths in one section, use sibling Boxes. Nesting them adds the
+  gutters twice.
+- Pick a width from the Box's own sizes. A one-off `max-width` with
+  `margin-inline: auto` in a section is a Box written again: use the Box.
+- The header and footer also use the Box, so their edges line up with the
+  content. They keep their own landmark and never become a Section.
+- A Section is not a card and not a generic wrapper. A group inside a block
+  that needs no anchor or name of its own is a `div`.
+- Use the project's primitives and their real props, whatever their names
+  (`Container`, `Wrapper`). In @samline/astro they are `Section`, `Box` and `H`,
+  documented in `samline-astro`. If the project has none and the page has two
+  or more blocks, create both once, then use them everywhere.
 
 ## Component folders
 

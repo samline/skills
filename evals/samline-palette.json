@@ -1,0 +1,36 @@
+{
+  "skill_name": "samline-palette",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our dark theme accent is #a3e635 and it looks neon. Propose a better one that keeps the green.",
+      "expected_output": "The agent keeps the hue, lowers chroma, checks every surface and compares visually.",
+      "expectations": [
+        "Keeps the hue and reduces chroma",
+        "Checks contrast on every surface the accent sits on",
+        "Renders old and new side by side in real uses"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "The client's brand orange fails contrast for links on white. Change it.",
+      "expected_output": "The agent does not alter the brand color and proposes a derived text tone.",
+      "expectations": [
+        "Keeps the brand color for large shapes",
+        "Proposes a darker tone of the same hue for text",
+        "Says the brand color itself is the client's decision"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Pick accent colors for five product pages with light and dark themes.",
+      "expected_output": "The agent builds a family with even lightness and runs the checker.",
+      "expectations": [
+        "Lists the surfaces of both themes first",
+        "Uses similar lightness across the family in each theme",
+        "Runs the checker and reports failures and warnings",
+        "Records values and reasons in the project"
+      ]
+    }
+  ]
+}

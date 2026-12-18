@@ -33,6 +33,17 @@
         "Reflects the card link's focus-visible with :has() and adds no wrapper tabindex",
         "Defines hover, focus-visible, disabled and pressed states in the component's variants, not the section"
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Add a testimonials block to the landing page with a full-width tinted background. The quotes should line up with the rest of the page and the intro text should be narrower.",
+      "expected_output": "The agent uses the project's Section and Box: background on the Section, two sibling Boxes for the two widths.",
+      "expectations": [
+        "Wraps the block in the project's Section with a unique id and a name from its heading",
+        "Uses the project's Box for width and gutters instead of a new max-width wrapper",
+        "Puts the full-width background on the Section, not on the Box",
+        "Uses sibling Boxes for the two widths and does not nest them"
+      ]
     }
   ]
 }

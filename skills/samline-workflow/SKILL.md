@@ -158,7 +158,8 @@ Rules for all of them:
 
 The detailed rules live in their own skills: `samline-frontend` (HTML, CSS,
 platform), `samline-components`, `samline-motion`, `samline-i18n`, `samline-qa`
-(evidence), `samline-debugging` and `samline-library` (JavaScript packages).
+(evidence), `samline-visual-qa` (layout defects), `samline-palette` (accent
+colors), `samline-debugging` and `samline-library` (JavaScript packages).
 Use them when installed; the basics below hold everywhere. These rules govern
 how a site or app uses the web platform: a package that owns an element animates
 its own nodes and ships its own reduced-motion handling.
