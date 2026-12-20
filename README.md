@@ -71,7 +71,7 @@ opt-in: `npx @samline/skills add samline-voice`.
 
 ## Evals
 
-`evals/<skill>.json` holds three realistic prompts per skill with the behavior
+`evals/<skill>.json` holds at least three realistic prompts per skill with the behavior
 expected from an agent that uses it. They are not shipped to npm.
 
 ## Why `.agents/skills` and not `.agents/sam/skills`

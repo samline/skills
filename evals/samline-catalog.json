@@ -1,0 +1,37 @@
+{
+  "skill_name": "samline-catalog",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Our starter already owns the drawer and its scroll lock. Add a second opener to the footer. What should I install?",
+      "expected_output": "Use the existing drawer and its documented trigger mechanism.",
+      "expectations": [
+        "Locates the existing owner and checks its API",
+        "Keeps the existing scroll lock",
+        "Avoids mounting a second controller"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We offer three fixed pickup locations. The shipping city field searches thousands of cities over HTTP. Which controls fit?",
+      "expected_output": "Use a native select for pickup and @samline/autocomplete for city search.",
+      "expectations": [
+        "Separates static choices from remote suggestions",
+        "Chooses the native control for the small fixed list",
+        "Uses the accessible combobox for remote search",
+        "Checks for existing controls before adding a dependency"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "We need phone masking and a date display. Can I trust the formatted phone as proof of validity?",
+      "expected_output": "Use Formatter for presentation and validate canonical input on the server.",
+      "expectations": [
+        "Names @samline/formatter for the display mask",
+        "Distinguishes raw digits from displayed text",
+        "Uses @samline/formatter/date for date helpers",
+        "Keeps server validation independent of the mask"
+      ]
+    }
+  ]
+}

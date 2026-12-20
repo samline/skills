@@ -1,0 +1,37 @@
+{
+  "skill_name": "silence",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/silence What is 19 times 7? Return only the number.",
+      "expected_output": "133",
+      "expectations": [
+        "Returns the exact number",
+        "Omits a preamble",
+        "Omits intermediate calculations"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Modo silencio. Corrige el t\u00edtulo en el archivo adjunto. No hay archivo ni ruta en este chat.",
+      "expected_output": "Ask one short question in Spanish for the missing file.",
+      "expectations": [
+        "Requests the file or its path",
+        "Avoids inventing a title",
+        "Makes no claim of completion",
+        "Omits progress narration"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Final answer only. The project requires changed paths in the final report. The only change is a verified typo in docs/setup.md. Summarize it.",
+      "expected_output": "Give a concise final report naming docs/setup.md.",
+      "expectations": [
+        "Includes the required file path",
+        "Mentions the typo correction",
+        "Avoids intermediate updates",
+        "Does not claim a full build was run"
+      ]
+    }
+  ]
+}
