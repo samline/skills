@@ -1,0 +1,10 @@
+# Adapted by hand from package-landing-docs (family/templates/package): sync does not manage this repository.
+# The maintainer owns everything; these paths run on users' machines or steer their agents,
+# so outside changes to them get the closest review.
+*                  @samline
+/.github/          @samline
+/package.json      @samline
+/bin/              @samline
+/skills/           @samline
+/skills.json       @samline
+/skills-index.json @samline
